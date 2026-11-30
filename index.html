@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- 청소년부 운영노트 설치 앱 (6단계, 2026-11-30) — 어와나 08_설치앱 틀. 깃허브 aychschool-debug/youthnote → https://aychschool-debug.github.io/youthnote/ -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청소년부 운영노트</title>
+<meta name="description" content="안양교회 청소년부 선생님용 운영노트">
+<meta property="og:title" content="청소년부 운영노트">
+<meta property="og:description" content="눌러서 열고, [홈 화면에 설치]를 눌러 주세요">
+<meta property="og:image" content="icon-512.png?v=1">
+<meta name="theme-color" content="#1f4e78">
+<meta name="color-scheme" content="only light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="청소년부">
+<style>
+:root{color-scheme:only light;--pri:#1f4e78;--bg:#f6f7f9;--ink:#1d2330;--mute:#6b7280;--gold:#ffd400}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+/* 당겨서 새로고침 막기 (2026-11-03): 화면 끝에서 더 당기면 앱 전체가 다시 열려 첫 화면으로 돌아가던 것 */
+html,body{overscroll-behavior:none}
+body.app{overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+body.app #app{display:block}body.app #land{display:none}
+#land{max-width:440px;margin:0 auto;padding:32px 16px 48px;text-align:center}
+#land img{width:112px;height:112px;border-radius:24px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+h1{font-size:24px;margin:16px 0 4px}
+.sub{color:var(--mute);margin:0 0 24px;font-size:15px}
+.btn{display:block;width:100%;padding:18px;font-size:20px;font-weight:700;border-radius:14px;border:0;background:var(--pri);color:#fff;margin:12px 0;text-decoration:none}
+.btn.line{background:#fff;color:var(--pri);border:2px solid var(--pri);font-size:17px;padding:14px}
+.box{background:#fff;border-radius:14px;padding:16px;text-align:left;line-height:1.7;font-size:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.box b{color:var(--pri)}
+.hide{display:none}
+.ok{background:#e8f6ec;color:#1e7a3c;font-weight:700;text-align:center}
+#splash{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);z-index:5;transition:opacity .3s}
+body.app #splash{display:flex}
+#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+#splash p{margin:0;color:var(--mute);font-size:15px}
+.spin{width:28px;height:28px;border:3px solid #d5dbe3;border-top-color:var(--pri);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#arrow{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);font-size:44px;animation:bob 1s infinite;display:none}
+@keyframes bob{50%{transform:translate(-50%,10px)}}
+</style>
+</head>
+<body>
+<iframe id="app" title="청소년부 운영노트" allow="clipboard-write"></iframe>
+<div id="splash"><img src="icon-512.png?v=1" alt=""><div class="spin"></div><p>운영노트를 여는 중…</p></div>
+
+<div id="land">
+  <img src="icon-512.png?v=1" alt="">
+  <h1>청소년부 운영노트</h1>
+  <p class="sub">휴대폰 홈 화면에 앱처럼 설치해 두세요</p>
+
+  <div id="kakao" class="box hide">카톡 안에서는 설치할 수 없어서 <b id="kb">크롬</b>으로 여는 중입니다…<br>
+    <a class="btn" id="kgo" href="#">크롬으로 열기</a>
+    안 열리면 오른쪽 아래 <b>⋮</b> 또는 <b>공유</b> → <b>다른 브라우저로 열기</b>를 눌러 주세요.</div>
+
+  <button id="install" class="btn hide">📲 홈 화면에 설치</button>
+  <div id="done" class="box ok hide">설치되었습니다! 홈 화면의 「청소년부」 아이콘으로 열어 주세요.</div>
+
+  <div id="android" class="box hide">설치 버튼이 안 보이면:<br>
+    크롬 오른쪽 위 <b>⋮</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b></div>
+
+  <div id="ios" class="box hide"><b>아이폰 설치 (사파리)</b><br>
+    ① 아래쪽 <b>공유 버튼 (□↑)</b>을 누르세요 <span style="color:var(--mute)">(안 보이면 아래쪽 <b>···</b> 먼저)</span><br>
+    ② 목록을 올려 <b>홈 화면에 추가</b><br>
+    ③ 오른쪽 위 <b>추가</b></div>
+
+  <a id="open" class="btn line" href="?app=1">설치 없이 바로 열기</a>
+</div>
+<div id="arrow">👇</div>
+
+<script>
+// 웹앱 주소 (Apps Script 배포 — 새 버전으로 배포해도 주소는 그대로)
+var APP = "https://script.google.com/macros/s/AKfycbxv3ifyguwT9l2OAFUHkHr-K0dp3tqVdxuiwoBRJrRBwXxz66ZMBpFeR4x5R5MXHbGR/exec";
+var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua), kakao = /KAKAOTALK/i.test(ua);
+var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+function $(id){ return document.getElementById(id); }
+function show(id){ $(id).classList.remove("hide"); }
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+
+if (standalone || /[?&]app=1/.test(location.search)) {
+  // 설치한 앱(또는 '바로 열기') → 운영노트를 화면 가득
+  document.body.className = "app";
+  // 시작 화면: 웹앱이 다 뜰 때까지 아이콘·도는 표시 (흰 화면 대신, 2026-10-25)
+  var hideSplash = function(){ var s = $("splash"); if (!s || s.style.opacity === "0") return; s.style.opacity = "0"; setTimeout(function(){ s.style.display = "none"; }, 300); };
+  $("app").onload = hideSplash;
+  setTimeout(hideSplash, 20000);
+  $("app").src = APP + "?from=app";   // 웹앱이 📲 설치 버튼을 숨김
+} else if (kakao) {
+  // 카톡 안 브라우저 → 크롬(안드로이드)·사파리(아이폰)로 자동으로 넘김
+  var here = location.href.split("#")[0];
+  var go = android
+    ? "intent://" + here.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(here) + ";end"
+    : "kakaotalk://web/openExternal?url=" + encodeURIComponent(here);
+  if (ios) { $("kb").textContent = "사파리"; $("kgo").textContent = "사파리로 열기"; }
+  $("kgo").href = go;
+  show("kakao");
+  setTimeout(function(){ location.href = go; }, 300);
+} else if (ios) {
+  show("ios");
+  $("arrow").style.display = "block";
+} else {
+  // 안드로이드 크롬·삼성 인터넷: 설치 창을 버튼 한 번으로
+  var ev = null;
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); ev = e; show("install"); $("android").classList.add("hide"); });
+  $("install").onclick = function(){
+    if (!ev) return;
+    ev.prompt();
+    ev.userChoice.then(function(r){ if (r.outcome === "accepted") { $("install").classList.add("hide"); show("done"); } ev = null; });
+  };
+  window.addEventListener("appinstalled", function(){ $("install").classList.add("hide"); show("done"); });
+  setTimeout(function(){ if (!ev) show("android"); }, 2500);
+}
+</script>
+</body>
+</html>
